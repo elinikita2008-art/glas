@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head><meta charset="utf-8"><title>Автотесты ИАС «ГЛАС»</title>
+<link rel="stylesheet" href="../assets/css/base.css"><link rel="stylesheet" href="../assets/css/components.css">
+<style>body{max-width:900px;margin:24px auto;padding:0 14px}.pass{color:#0d7a5b}.fail{color:#c0392b}
+li{margin:4px 0;font-family:var(--ff-mono);font-size:13px}</style></head>
+<body>
+<h1>Автотесты ядра автоматики</h1>
+<p>Тесты проверяют классификатор, расчёт сроков, поиск дублей, SHA-256, шаблоны ответов.</p>
+<div id="res" class="card">Загрузка модулей…</div>
+<script src="../data/dictionaries.js"></script>
+<script src="../assets/js/utils.js"></script>
+<script src="../assets/js/sha256.js"></script>
+<script src="../assets/js/storage.js"></script>
+<script src="../data/seed.js"></script>
+<script src="../assets/js/model.js"></script>
+<script src="../assets/js/classifier.js"></script>
+<script src="../assets/js/sla.js"></script>
+<script src="../assets/js/similar.js"></script>
+<script src="../assets/js/respond.js"></script>
+<script src="../assets/js/enrich.js"></script>
+<script src="autotest.js"></script>
+<script>
+G.Store.init().then(function(){ return G.Model.boot(); }).then(function(){
+  if (!G.Model.appeals().length) {
+    G.SEED.appeals.forEach(function(s){ G.Model.state.appeals.push({ id:G.uuid(), regNo:null, incomingDate:s.d, channel:s.ch,
+      fullName:s.who, address:s.addr, text:s.txt, anonymous:!!s.anon, status:'new', notes:[], timeline:[], history:[] }); });
+  }
+  G.Model.appeals().sort(function(a,b){ return a.incomingDate < b.incomingDate ? -1 : 1; })
+    .forEach(function(a){ if (!a.regNo) a.regNo = G.Model.nextRegNo(a.incomingDate); });
+  G.Enrich.all();
+  var r = GAutotest.run(), bad = r.filter(function(x){ return !x.pass; });
+  document.getElementById('res').innerHTML =
+    '<h2 class="' + (bad.length ? 'fail' : 'pass') + '">' + (r.length - bad.length) + ' / ' + r.length + ' проверок пройдено</h2>' +
+    '<ul>' + r.map(function(x){ return '<li class="' + (x.pass ? 'pass' : 'fail') + '">' + (x.pass ? '✔' : '✘') + ' ' + x.name +
+      (x.extra && !x.pass ? ' — ' + x.extra : '') + '</li>'; }).join('') + '</ul>' +
+    '<p>' + (bad.length ? 'Проверки нужно починить перед защитой.' : 'Все проверки пройдены — автоматика работает корректно.') + '</p>';
+}).catch(function(e){ document.getElementById('res').innerHTML = '<p class="fail">Ошибка загрузки: ' + e.message + '</p>'; });
+</script>
+</body></html>

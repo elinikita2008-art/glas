@@ -1,0 +1,63 @@
+/* ============================================================
+   ИАС «ГЛАС» — base.css
+   Токены дизайна, сброс, типографика. Без внешних шрифтов и CDN.
+   ============================================================ */
+:root{
+  --ink:#0d1b26;            /* основной текст */
+  --ink-2:#4a5f70;          /* вторичный текст */
+  --ink-3:#8298a8;          /* tertiary */
+  --line:#d9e3ea;           /* границы */
+  --bg:#eef3f7;             /* фон страницы */
+  --surface:#ffffff;        /* фон карточек */
+  --brand:#0b3a5b;          /* темно-синий (канцелярия, но достойно) */
+  --brand-2:#0f5a80;
+  --accent:#0f9d76;         /* teal-green — «решено» */
+  --warn:#c47f17;           /* янтарь — близко к сроку */
+  --danger:#c0392b;         /* просрочено / критично */
+  --info:#2b6cb0;
+  --radius:12px;
+  --radius-sm:8px;
+  --shadow-1:0 1px 2px rgba(13,27,38,.08),0 4px 14px rgba(13,27,38,.06);
+  --shadow-2:0 12px 40px rgba(13,27,38,.18);
+  --ff-sans:"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif;
+  --ff-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,"Liberation Mono",monospace;
+  --sp:16px;
+  --topbar-h:58px;
+  --nav-w:230px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;background:var(--bg);color:var(--ink);
+  font:15px/1.5 var(--ff-sans);
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{margin:0 0 .5em;line-height:1.22;font-weight:700;letter-spacing:-.01em}
+h1{font-size:24px}h2{font-size:19px}h3{font-size:16px}h4{font-size:14px}
+p{margin:0 0 .8em}
+a{color:var(--brand-2);text-decoration:none}
+a:hover{text-decoration:underline}
+small{font-size:12px}
+ul,ol{margin:0 0 .8em;padding-left:1.25em}
+code{font-family:var(--ff-mono);font-size:13px;background:#f2f6f9;padding:1px 5px;border-radius:5px}
+kbd{font:11px var(--ff-mono);border:1px solid var(--line);border-bottom-width:2px;border-radius:4px;padding:1px 5px;background:#fff;color:var(--ink-2)}
+:focus-visible{outline:3px solid rgba(15,157,118,.45);outline-offset:2px}
+.skip{position:absolute;left:-999px;top:0;background:#fff;padding:8px;z-index:99}
+.skip:focus{left:8px}
+.hidden{display:none !important}
+.muted{color:var(--ink-2)}
+.tiny{font-size:12px}
+.mono{font-family:var(--ff-mono);font-size:13px}
+.nowrap{white-space:nowrap}
+.right{text-align:right}
+.center{text-align:center}
+.hr{height:1px;background:var(--line);border:0;margin:14px 0}
+.grid{display:grid;gap:12px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row.end{justify-content:flex-end}
+.row.between{justify-content:space-between}
+.grow{flex:1 1 auto;min-width:0}
+.stack{display:grid;gap:14px}
+
+.nowrap{white-space:nowrap}
+.row.nowrap-all{flex-wrap:nowrap}

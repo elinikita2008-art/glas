@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b3a5b">
+<meta name="description" content="ИАС «ГЛАС» — интеллектуальная система приёма обращений граждан и контроля сроков ответов для органа местного самоуправления. Работает офлайн, с ПК и телефона.">
+<title>ИАС «ГЛАС» — обращения граждан под автоматическим контролем</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="assets/icons/icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/icons/icon-192.png">
+<link rel="stylesheet" href="assets/css/base.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/components.css">
+<link rel="stylesheet" href="assets/css/print.css" media="print">
+</head>
+<body>
+<a class="skip" href="#view">Перейти к содержимому</a>
+
+<header class="topbar">
+  <div class="topbar-left">
+    <button id="btn-menu" class="icon-btn only-mobile" aria-label="Меню">☰</button>
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">Г</span>
+      <span class="brand-text">
+        <b>ГЛАС</b>
+        <small>обращения граждан · Семикаракорский район</small>
+      </span>
+    </div>
+  </div>
+  <div class="topbar-mid">
+    <div class="search-wrap">
+      <input id="global-search" type="search" placeholder="Поиск по №, тексту, ФИО…" autocomplete="off">
+      <kbd>/</kbd>
+    </div>
+  </div>
+  <div class="topbar-right">
+    <span id="net-state" class="chip chip-off" title="Сетевой режим">офлайн-готово</span>
+    <button id="btn-bell" class="icon-btn bell" aria-label="Уведомления">
+      <span aria-hidden="true">🔔</span><i id="bell-count" class="bell-count hidden">0</i>
+    </button>
+    <div id="whoami" class="whoami"></div>
+  </div>
+</header>
+
+<nav id="main-nav" class="sidenav" aria-label="Главное меню">
+  <div class="sidenav-title">Режим</div>
+  <a href="#/new" data-nav="new"><span class="ni">✍</span>Приём обращения</a>
+  <a href="#/check" data-nav="check"><span class="ni">🔎</span>Проверить статус</a>
+  <div class="sidenav-title auth-only">Рабочее место</div>
+  <a href="#/" data-nav="dash" class="auth-only"><span class="ni">▦</span>Панель контроля</a>
+  <a href="#/appeals" data-nav="appeals" class="auth-only"><span class="ni">📄</span>Реестр обращений</a>
+  <a href="#/reports" data-nav="reports" class="auth-only"><span class="ni">📈</span>Аналитика и отчёты</a>
+  <div class="sidenav-title admin-only">Настройки</div>
+  <a href="#/admin" data-nav="admin" class="admin-only"><span class="ni">⚙</span>Администрирование</a>
+  <a href="#/help" data-nav="help" class="auth-only"><span class="ni">?</span>Руководство</a>
+  <div class="sidenav-foot">
+    <div class="kv"><span>Версия</span><b id="app-version">1.0.0</b></div>
+    <div class="kv"><span>Хранилище</span><b id="db-engine">—</b></div>
+    <button id="btn-login" class="btn btn-ghost">Войти</button>
+    <button id="btn-logout" class="btn btn-ghost hidden">Выйти</button>
+  </div>
+</nav>
+
+<main id="view" class="view" tabindex="-1"><!-- рендер маршрута --></main>
+
+<div id="drawer" class="drawer" aria-hidden="true">
+  <div class="drawer-panel" role="dialog" aria-modal="true" aria-label="Карточка обращения">
+    <div class="drawer-head">
+      <h2 id="drawer-title">Обращение</h2>
+      <button class="icon-btn" data-close-drawer aria-label="Закрыть">✕</button>
+    </div>
+    <div id="drawer-body" class="drawer-body"></div>
+  </div>
+  <div class="drawer-scrim" data-close-drawer></div>
+</div>
+
+<div id="modal" class="modal" aria-hidden="true">
+  <div class="modal-panel" role="dialog" aria-modal="true">
+    <div class="modal-head"><h3 id="modal-title"></h3><button class="icon-btn" data-close-modal aria-label="Закрыть">✕</button></div>
+    <div id="modal-body" class="modal-body"></div>
+    <div class="modal-foot" id="modal-foot"></div>
+  </div>
+  <div class="modal-scrim" data-close-modal></div>
+</div>
+
+<div id="toasts" class="toasts" aria-live="polite"></div>
+<noscript><p style="padding:2rem;font:16px sans-serif">Для работы ИАС «ГЛАС» необходимо включить JavaScript.</p></noscript>
+
+<!-- загрузка модулей: без сборки и без CDN, порядок важен -->
+<script src="assets/js/utils.js"></script>
+<script src="assets/js/sha256.js"></script>
+<script src="assets/js/storage.js"></script>
+<script src="data/dictionaries.js"></script>
+<script src="data/seed.js"></script>
+<script src="assets/js/model.js"></script>
+<script src="assets/js/classifier.js"></script>
+<script src="assets/js/sla.js"></script>
+<script src="assets/js/similar.js"></script>
+<script src="assets/js/respond.js"></script>
+<script src="assets/js/enrich.js"></script>
+<script src="assets/js/charts.js"></script>
+<script src="assets/js/ui.js"></script>
+<script src="assets/js/auth.js"></script>
+<script src="assets/js/views/view-new.js"></script>
+<script src="assets/js/views/view-check.js"></script>
+<script src="assets/js/views/view-dash.js"></script>
+<script src="assets/js/views/view-appeals.js"></script>
+<script src="assets/js/views/view-detail.js"></script>
+<script src="assets/js/views/view-reports.js"></script>
+<script src="assets/js/views/view-admin.js"></script>
+<script src="assets/js/views/view-help.js"></script>
+<script src="assets/js/app.js"></script>
+</body>
+</html>
